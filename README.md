@@ -1,58 +1,113 @@
 # Maven Market Retail Business Intelligence Dashboard
 
 ## Project Overview
-This project analyzes Maven Market's retail sales data for 1997 and 1998 using Microsoft Power BI. The goal is to understand sales performance, profitability, customer demographics, product performance, and regional business performance through interactive dashboards.
 
-## Tools Used
+This project analyzes Maven Market's retail sales data for 1997 and 1998 using **Microsoft Power BI**.
+
+The objective is to understand business performance through interactive dashboards covering sales, profitability, customer demographics, product performance, and regional analysis.
+
+## Tools and Technologies
+
 - Microsoft Power BI Desktop
-- Power Query for data cleaning and transformation
-- DAX for calculated measures and analysis
-- CSV files as the data source
+- Power Query
+- DAX (Data Analysis Expressions)
+- CSV Dataset
 
 ## Dataset
+
 The project uses eight CSV files:
 
-- Transactions (1997)
-- Transactions (1998)
+1. Transactions 1997
+2. Transactions 1998
+3. Customers
+4. Products
+5. Stores
+6. Regions
+7. Calendar
+8. Returns 1997–1998
+
+**Data Period:** January 1997 to December 1998.
+
+The 1997 and 1998 transaction datasets were appended into one Transactions table using Power Query.
+
+## Data Cleaning and Preparation
+
+The following steps were performed using Power Query:
+
+- Appended the 1997 and 1998 transaction datasets.
+- Corrected date columns using the appropriate data locale.
+- Changed Product SKU data type to Text.
+- Replaced missing values in the Recyclable and Low_fat binary flag columns with 0.
+- Checked data quality, including valid values, errors, and empty values.
+- Loaded the prepared tables into Power BI.
+
+## Data Modeling
+
+The data model contains two fact tables:
+
+- Transactions
+- Returns
+
+The dimension tables include:
+
 - Customers
 - Products
 - Stores
 - Regions
 - Calendar
-- Returns (1997–1998)
 
-The transaction data from 1997 and 1998 was combined into one Transactions table.
-
-**Data period:** January 1997 to December 1998.
-
-## Data Cleaning and Preparation
-The following preparation steps were performed using Power Query:
-
-- Appended the 1997 and 1998 transaction tables.
-- Corrected date data types using the appropriate locale.
-- Changed Product SKU to Text.
-- Replaced missing values in the Recyclable and Low_fat binary flag columns with 0.
-- Checked data quality for errors, empty values, and valid records.
-- Loaded the cleaned tables into Power BI.
-
-## Data Model
-The model contains two fact tables:
-
-- Transactions
-- Returns
-
-They share relevant dimension tables, including Products, Stores, and Calendar. Customers is connected to Transactions, while Regions is connected to Stores.
-
-This structure follows a fact constellation (galaxy) schema.
+The model follows a **Fact Constellation (Galaxy Schema)**, where the Transactions and Returns fact tables share relevant dimension tables.
 
 ## Dashboard Pages
 
-1. **DAX Analysis:** KPI calculations and monthly sales analysis, including MoM growth, YoY growth, and YTD sales.
-2. **Executive Overview:** Overall business performance and key metrics.
-3. **Sales Analysis:** Sales performance by product brand, store, city, and month.
-4. **Profit Analysis:** Profitability by product brand, region, store, and month.
-5. **Customer Analysis:** Customer distribution by income, education, occupation, gender, marital status, and age.
-6. **Regional Analysis:** Sales and profit performance across regions, cities, and states.
+The Power BI report contains six interactive pages:
+
+### 1. DAX Analysis
+- KPI calculations
+- Monthly sales analysis
+- Previous Month Sales
+- Month-over-Month (MoM) Sales Growth
+- Year-to-Date (YTD) Sales
+- Previous Year Sales
+- Year-over-Year (YoY) Sales Growth
+
+### 2. Executive Overview
+- Overall business performance
+- Total Sales
+- Total Profit
+- Profit Margin
+- Total Customers
+- Return Rate
+- Total Stores
+- Monthly Sales Trend
+- Sales by Region
+- Top 5 Product Brands by Sales
+
+### 3. Sales Analysis
+- Sales by Product Brand
+- Sales by Store
+- Sales by City
+- Monthly Sales Trend
+
+### 4. Profit Analysis
+- Profit by Product Brand
+- Profit by Region
+- Profit by Store
+- Monthly Profit Trend
+
+### 5. Customer Analysis
+- Customer Distribution by Yearly Income
+- Customer Distribution by Education
+- Customer Distribution by Occupation
+- Customer Distribution by Gender
+- Customer Distribution by Marital Status
+- Customer Age Analysis
+
+### 6. Regional Analysis
+- Sales by Region
+- Profit by Region
+- Sales by City
+- Sales by State
 
 ## Key Business Metrics
 
@@ -65,10 +120,12 @@ This structure follows a fact constellation (galaxy) schema.
 | Total Customers | Approximately 9K |
 | Total Stores | 24 |
 | Total Quantity Sold | Approximately 833K |
+| Total Returned Quantity | Approximately 8K |
 | Return Rate | 0.99% |
 
-## Key DAX Measures
-Some of the measures created for this project include:
+## DAX Measures
+
+Some of the important DAX measures created in this project:
 
 - Total Sales
 - Total Cost
@@ -77,37 +134,67 @@ Some of the measures created for this project include:
 - Total Customers
 - Total Purchase Records
 - Total Quantity Sold
+- Unique Products Sold
 - Total Returned Quantity
 - Return Rate
 - Previous Month Sales
 - MoM Sales Growth
+- YTD Sales
 - Previous Year Sales
 - YoY Sales Growth
-- YTD Sales
 - Revenue per Customer
 - Average Order Value
+- Average Items per Purchase
+- Average Revenue per Item
 
 ## Interactive Features
-- Page navigation between six report pages.
+
+- Page navigation across six report pages.
 - Year slicers for time-based analysis.
 - Interactive charts and KPI cards.
 - Cross-filtering between relevant visuals.
+- Monthly and yearly performance comparisons.
+
+## Dashboard Screenshots
+
+### 1. Executive Overview
+![Executive Overview](01_Executive_Overview.png)
+
+### 2. Sales Analysis
+![Sales Analysis](02_Sales_Analysis.png)
+
+### 3. Profit Analysis
+![Profit Analysis](03_Profit_Analysis.png)
+
+### 4. Customer Analysis
+![Customer Analysis](04_Customer_Analysis.png)
+
+### 5. Regional Analysis
+![Regional Analysis](05_Regional_Analysis.png)
+
+### 6. DAX Analysis
+![DAX Analysis](06_DAX_Analysis.png)
 
 ## Important Data Limitations
-- The dataset represents historical sales from 1997–1998 and should not be treated as current retail market data.
-- Average Order Value is calculated using transaction records because a unique order identifier was not available in the transaction data.
-- Yearly income is stored as categorical ranges, not numeric income values.
-- Customer demographic visuals represent customer profile information and are not necessarily affected by the transaction year slicer.
 
-## Project Folder Structure
-
-PowerBI_Business_Intelligence_Project/
-│
-├── 01_Raw_Dataset/
-├── 02_Cleaned_Dataset/
-├── 03_PowerBI_File/
-├── 04_Dashboard_Screenshots/
-└── 05_Project_Documentation/
+- The dataset contains historical retail data from 1997–1998 and does not represent current market conditions.
+- Average Order Value is calculated using transaction records because a unique order identifier was not available.
+- Yearly income is stored as categorical ranges rather than numeric values.
+- Customer demographic information is static and is not necessarily affected by transaction year filtering.
 
 ## Project Outcome
-This project demonstrates practical skills in data cleaning, data modeling, DAX calculations, KPI development, and interactive dashboard creation using Power BI.
+
+This project demonstrates practical experience in:
+
+- Data cleaning and transformation
+- Data modeling and relationships
+- DAX calculations and measures
+- KPI development
+- Interactive dashboard creation
+- Business and sales performance analysis
+
+## Project Files
+
+- `Maven_Market_Business_Intelligence.pbix` – Complete Power BI report.
+- Six PNG files – Dashboard screenshots.
+- `README.md` – Project documentation.
